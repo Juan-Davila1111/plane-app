@@ -1,5 +1,4 @@
-﻿import React from 'react';
-import { ThemeProvider, createTheme } from '@mui/material/styles';
+﻿import { ThemeProvider } from '@mui/material/styles';
 import { CssBaseline } from '@mui/material';
 import { lightTheme, darkTheme } from './theme';
 import AppRoutes from './routes';

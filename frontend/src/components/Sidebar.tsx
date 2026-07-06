@@ -70,7 +70,7 @@ const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onClose }) => {
           >
             P
           </Avatar>
-          <Typography variant="h6" noWrap fontWeight={700} color="text.primary">
+          <Typography variant="h6" noWrap sx={{ fontWeight: 700, color: 'text.primary' }}>
             PlaneApp
           </Typography>
         </Box>
@@ -90,7 +90,7 @@ const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onClose }) => {
           >
             {user.nombre.charAt(0).toUpperCase()}
           </Avatar>
-          <Typography variant="subtitle2" fontWeight={600} noWrap>
+          <Typography variant="subtitle2" noWrap sx={{ fontWeight: 600 }}>
             {user.nombre}
           </Typography>
           <Typography variant="caption" color="text.secondary">
@@ -131,9 +131,13 @@ const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onClose }) => {
                 </ListItemIcon>
                 <ListItemText
                   primary={item.text}
-                  primaryTypographyProps={{
-                    fontSize: '0.9rem',
-                    fontWeight: isActive ? 600 : 500,
+                  slotProps={{
+                    primary: {
+                      sx: {
+                        fontSize: '0.9rem',
+                        fontWeight: isActive ? 600 : 500,
+                      },
+                    },
                   }}
                 />
               </ListItemButton>
@@ -154,7 +158,11 @@ const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onClose }) => {
             </ListItemIcon>
             <ListItemText
               primary="Cerrar Sesión"
-              primaryTypographyProps={{ fontSize: '0.9rem' }}
+              slotProps={{
+                primary: {
+                  sx: { fontSize: '0.9rem' },
+                },
+              }}
             />
           </ListItemButton>
         </ListItem>

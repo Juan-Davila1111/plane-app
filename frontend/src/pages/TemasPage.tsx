@@ -56,8 +56,6 @@ import TemaFormDialog from '../components/TemaFormDialog';
 
 const ESTADOS = ['Pendiente', 'En proceso', 'Finalizado'] as const;
 const PERIODICIDADES = ['Mensual', 'Trimestral', 'Semestral', 'Anual'] as const;
-const TRIMESTRES = ['trimestre1', 'trimestre2', 'trimestre3', 'trimestre4'] as const;
-
 const getEstadoColor = (estado: string): 'warning' | 'info' | 'success' | 'default' => {
   switch (estado) {
     case 'Pendiente': return 'warning';
@@ -191,7 +189,7 @@ const TemasPage: React.FC = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.3 }}
       >
-        <Box display="flex" justifyContent="space-between" alignItems="center" sx={{ mb: 3 }}>
+        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3 }}>
           <Box>
             <Typography variant="h4" sx={{ fontWeight: 700 }}>Temas</Typography>
             <Typography variant="body2" color="text.secondary">
@@ -267,19 +265,21 @@ const TemasPage: React.FC = () => {
 
       {/* Search + Filters */}
       <Paper sx={{ p: 2, mb: 3 }} variant="outlined">
-        <Box display="flex" alignItems="center" gap={2} flexWrap="wrap">
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, flexWrap: 'wrap' }}>
           <TextField
             size="small"
             placeholder="Buscar temas..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             sx={{ flex: { xs: '1 1 100%', sm: '1 1 300px' } }}
-            InputProps={{
-              startAdornment: (
-                <InputAdornment position="start">
-                  <Search fontSize="small" color="action" />
-                </InputAdornment>
-              ),
+            slotProps={{
+              input: {
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <Search fontSize="small" color="action" />
+                  </InputAdornment>
+                ),
+              },
             }}
           />
           <Button
@@ -306,7 +306,7 @@ const TemasPage: React.FC = () => {
         </Box>
 
         {showFilters && (
-          <Box mt={2}>
+          <Box sx={{ mt: 2 }}>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                 <FormControl fullWidth size="small">
@@ -399,7 +399,7 @@ const TemasPage: React.FC = () => {
       ) : !temasData?.data.length ? (
         <EmptyState
           title="No hay temas"
-          subtitle={hasActiveFilters ? 'Intenta ajustar los filtros de búsqueda' : 'Crea tu primer tema para empezar'}
+          message={hasActiveFilters ? 'Intenta ajustar los filtros de búsqueda' : 'Crea tu primer tema para empezar'}
         />
       ) : (
         <Paper sx={{ overflow: 'hidden' }}>
@@ -477,7 +477,7 @@ const TemasPage: React.FC = () => {
                       />
                     </TableCell>
                     <TableCell>
-                      <Box display="flex" gap={0.5}>
+                      <Box sx={{ display: 'flex', gap: 0.5 }}>
                         <Tooltip title="Ver detalles">
                           <IconButton size="small" onClick={() => handleOpenView(tema)}>
                             <Visibility fontSize="small" />
@@ -587,9 +587,9 @@ const TemaViewDialog: React.FC<{
     <Dialog open={open} onClose={onClose} maxWidth="sm" fullWidth>
       <DialogTitle sx={{ fontWeight: 700 }}>Detalles del Tema</DialogTitle>
       <DialogContent dividers>
-        <Box display="flex" flexDirection="column" gap={1.5}>
+        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
           {rows.map((row) => (
-            <Box key={row.label} display="flex" justifyContent="space-between" alignItems="center">
+            <Box key={row.label} sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <Typography variant="body2" color="text.secondary" sx={{ fontWeight: 500, minWidth: 140 }}>
                 {row.label}
               </Typography>

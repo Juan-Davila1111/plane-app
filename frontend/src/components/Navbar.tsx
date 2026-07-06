@@ -149,7 +149,7 @@ const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar }) => {
                 }}
               >
                 <Box sx={{ px: 2, py: 1 }}>
-                  <Typography variant="subtitle2" fontWeight={600}>
+                  <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>
                     {user.nombre}
                   </Typography>
                   <Typography variant="caption" color="text.secondary">

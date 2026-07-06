@@ -160,9 +160,6 @@ const TemaFormDialog: React.FC<Props> = ({ open, tema, onClose, onSuccess }) => 
       slotProps={{
         paper: {
           component: motion.div,
-          initial: { opacity: 0, scale: 0.95 },
-          animate: { opacity: 1, scale: 1 },
-          transition: { duration: 0.2 },
         },
       }}
     >
@@ -171,7 +168,7 @@ const TemaFormDialog: React.FC<Props> = ({ open, tema, onClose, onSuccess }) => 
           {isEditing ? 'Editar Tema' : 'Nuevo Tema'}
         </DialogTitle>
         <DialogContent dividers>
-          <Box display="flex" flexDirection="column" gap={3}>
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
             {/* Información básica */}
             <Box>
               <Typography variant="subtitle2" sx={{ fontWeight: 600, mb: 2, color: 'primary.main' }}>

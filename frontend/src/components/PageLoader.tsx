@@ -8,12 +8,14 @@ interface PageLoaderProps {
 const PageLoader: React.FC<PageLoaderProps> = ({ message = 'Cargando...' }) => {
   return (
     <Box
-      display="flex"
-      flexDirection="column"
-      justifyContent="center"
-      alignItems="center"
-      minHeight="50vh"
-      gap={2}
+      sx={{
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'center',
+        alignItems: 'center',
+        minHeight: '50vh',
+        gap: 2,
+      }}
     >
       <CircularProgress size={48} />
       <Typography variant="body2" color="text.secondary">

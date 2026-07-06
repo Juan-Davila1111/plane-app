@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState } from 'react';
 import {
   Box,
   Typography,
@@ -95,7 +95,7 @@ const ResponsablesPage: React.FC = () => {
   return (
     <Box>
       <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
-        <Box display="flex" justifyContent="space-between" alignItems="center" sx={{ mb: 3 }}>
+        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3 }}>
           <Box>
             <Typography variant="h4" sx={{ fontWeight: 700 }}>Responsables</Typography>
             <Typography variant="body2" color="text.secondary">
@@ -114,7 +114,7 @@ const ResponsablesPage: React.FC = () => {
       </motion.div>
 
       {/* Stats */}
-      <Box display="flex" gap={2} sx={{ mb: 3 }}>
+      <Box sx={{ display: 'flex', gap: 2, mb: 3 }}>
         {statsCards.map((card, i) => (
           <motion.div
             key={card.label}
@@ -143,12 +143,14 @@ const ResponsablesPage: React.FC = () => {
           value={searchQuery}
           onChange={(e) => { setSearchQuery(e.target.value); setPage(0); }}
           sx={{ width: { xs: '100%', sm: 400 } }}
-          InputProps={{
-            startAdornment: (
-              <InputAdornment position="start">
-                <Search fontSize="small" color="action" />
-              </InputAdornment>
-            ),
+          slotProps={{
+            input: {
+              startAdornment: (
+                <InputAdornment position="start">
+                  <Search fontSize="small" color="action" />
+                </InputAdornment>
+              ),
+            },
           }}
         />
       </Paper>
@@ -161,7 +163,7 @@ const ResponsablesPage: React.FC = () => {
       ) : !responsables.length ? (
         <EmptyState
           title={debouncedSearch ? 'Sin resultados' : 'No hay responsables'}
-          subtitle={debouncedSearch ? 'Intenta con otros términos de búsqueda' : 'Crea tu primer responsable para empezar'}
+          message={debouncedSearch ? 'Intenta con otros términos de búsqueda' : 'Crea tu primer responsable para empezar'}
         />
       ) : (
         <Paper sx={{ overflow: 'hidden' }}>
@@ -181,7 +183,7 @@ const ResponsablesPage: React.FC = () => {
                 {responsables.map((r) => (
                   <TableRow key={r._id} hover>
                     <TableCell>
-                      <Box display="flex" alignItems="center" gap={1}>
+                      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                         <Badge color="primary" sx={{ fontSize: 20 }} />
                         <Typography variant="body2" sx={{ fontWeight: 500 }}>{r.nombre}</Typography>
                       </Box>
@@ -190,13 +192,13 @@ const ResponsablesPage: React.FC = () => {
                       <Typography variant="body2" sx={{ fontFamily: 'monospace' }}>{r.cedula}</Typography>
                     </TableCell>
                     <TableCell>
-                      <Box display="flex" alignItems="center" gap={0.5}>
+                      <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
                         <Work sx={{ fontSize: 16, color: 'text.secondary' }} />
                         <Typography variant="body2">{r.cargo}</Typography>
                       </Box>
                     </TableCell>
                     <TableCell>
-                      <Box display="flex" alignItems="center" gap={0.5}>
+                      <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
                         <Category sx={{ fontSize: 16, color: 'text.secondary' }} />
                         <Typography variant="body2">{r.categoria}</Typography>
                       </Box>
@@ -207,7 +209,7 @@ const ResponsablesPage: React.FC = () => {
                       </Typography>
                     </TableCell>
                     <TableCell>
-                      <Box display="flex" gap={0.5}>
+                      <Box sx={{ display: 'flex', gap: 0.5 }}>
                         <Tooltip title="Editar">
                           <IconButton size="small" onClick={() => handleOpenEdit(r)}>
                             <Edit fontSize="small" />

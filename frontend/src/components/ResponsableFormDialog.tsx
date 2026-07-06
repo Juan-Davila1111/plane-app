@@ -78,9 +78,6 @@ const ResponsableFormDialog: React.FC<Props> = ({ open, responsable, onClose, on
       slotProps={{
         paper: {
           component: motion.div,
-          initial: { opacity: 0, scale: 0.95 },
-          animate: { opacity: 1, scale: 1 },
-          transition: { duration: 0.2 },
         },
       }}
     >
@@ -89,7 +86,7 @@ const ResponsableFormDialog: React.FC<Props> = ({ open, responsable, onClose, on
           {isEditing ? 'Editar Responsable' : 'Nuevo Responsable'}
         </DialogTitle>
         <DialogContent dividers>
-          <Box display="flex" flexDirection="column" gap={3}>
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
             <Typography variant="subtitle2" sx={{ fontWeight: 600, color: 'primary.main' }}>
               Datos del Responsable
             </Typography>

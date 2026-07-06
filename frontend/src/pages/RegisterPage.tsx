@@ -103,8 +103,8 @@ const RegisterPage: React.FC = () => {
         >
           <Typography
             variant="h2"
-            fontWeight={800}
             sx={{
+              fontWeight: 800,
               mb: 1,
               letterSpacing: 2,
               fontSize: { xs: '2.5rem', md: '3.5rem' },
@@ -152,7 +152,7 @@ const RegisterPage: React.FC = () => {
               >
                 <PersonAddOutlined />
               </Avatar>
-              <Typography variant="h5" fontWeight={700}>
+              <Typography variant="h5" sx={{ fontWeight: 700 }}>
                 Crear Cuenta
               </Typography>
               <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
@@ -175,12 +175,14 @@ const RegisterPage: React.FC = () => {
                     autoFocus
                     error={!!errors.nombre}
                     helperText={errors.nombre?.message}
-                    InputProps={{
-                      startAdornment: (
-                        <InputAdornment position="start">
-                          <PersonOutlined fontSize="small" color="action" />
-                        </InputAdornment>
-                      ),
+                    slotProps={{
+                      input: {
+                        startAdornment: (
+                          <InputAdornment position="start">
+                            <PersonOutlined fontSize="small" color="action" />
+                          </InputAdornment>
+                        ),
+                      },
                     }}
                   />
                 )}
@@ -198,12 +200,14 @@ const RegisterPage: React.FC = () => {
                     autoComplete="email"
                     error={!!errors.correo}
                     helperText={errors.correo?.message}
-                    InputProps={{
-                      startAdornment: (
-                        <InputAdornment position="start">
-                          <EmailOutlined fontSize="small" color="action" />
-                        </InputAdornment>
-                      ),
+                    slotProps={{
+                      input: {
+                        startAdornment: (
+                          <InputAdornment position="start">
+                            <EmailOutlined fontSize="small" color="action" />
+                          </InputAdornment>
+                        ),
+                      },
                     }}
                   />
                 )}
@@ -223,7 +227,8 @@ const RegisterPage: React.FC = () => {
                       autoComplete="new-password"
                       error={!!errors.password}
                       helperText={errors.password?.message}
-                      InputProps={{
+                      slotProps={{
+                      input: {
                         startAdornment: (
                           <InputAdornment position="start">
                             <LockOutlined fontSize="small" color="action" />
@@ -240,7 +245,8 @@ const RegisterPage: React.FC = () => {
                             </IconButton>
                           </InputAdornment>
                         ),
-                      }}
+                      },
+                    }}
                     />
                   )}
                 />
@@ -258,7 +264,8 @@ const RegisterPage: React.FC = () => {
                       autoComplete="new-password"
                       error={!!errors.confirmPassword}
                       helperText={errors.confirmPassword?.message}
-                      InputProps={{
+                      slotProps={{
+                      input: {
                         startAdornment: (
                           <InputAdornment position="start">
                             <LockOutlined fontSize="small" color="action" />
@@ -275,7 +282,8 @@ const RegisterPage: React.FC = () => {
                             </IconButton>
                           </InputAdornment>
                         ),
-                      }}
+                      },
+                    }}
                     />
                   )}
                 />
@@ -290,7 +298,7 @@ const RegisterPage: React.FC = () => {
               >
                 {registerMutation.isPending ? 'Creando cuenta...' : 'Crear Cuenta'}
               </Button>
-              <Box textAlign="center">
+              <Box sx={{ textAlign: 'center' }}>
                 <Typography variant="body2" color="text.secondary">
                   ¿Ya tienes cuenta?{' '}
                   <Link

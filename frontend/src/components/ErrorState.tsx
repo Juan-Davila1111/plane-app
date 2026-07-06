@@ -13,13 +13,15 @@ const ErrorState: React.FC<ErrorStateProps> = ({
 }) => {
   return (
     <Box
-      display="flex"
-      flexDirection="column"
-      alignItems="center"
-      justifyContent="center"
-      py={8}
-      px={2}
-      textAlign="center"
+      sx={{
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        py: 8,
+        px: 2,
+        textAlign: 'center',
+      }}
     >
       <ErrorOutlineOutlined sx={{ fontSize: 64, color: 'error.main', mb: 2 }} />
       <Typography variant="h6" color="text.secondary" gutterBottom>

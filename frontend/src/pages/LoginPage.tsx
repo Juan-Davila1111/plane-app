@@ -93,8 +93,8 @@ const LoginPage: React.FC = () => {
         >
           <Typography
             variant="h2"
-            fontWeight={800}
             sx={{
+              fontWeight: 800,
               mb: 1,
               letterSpacing: 2,
               fontSize: { xs: '2.5rem', md: '3.5rem' },
@@ -142,7 +142,7 @@ const LoginPage: React.FC = () => {
               >
                 <LockOutlined />
               </Avatar>
-              <Typography variant="h5" fontWeight={700}>
+              <Typography variant="h5" sx={{ fontWeight: 700 }}>
                 Iniciar Sesión
               </Typography>
               <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
@@ -165,12 +165,14 @@ const LoginPage: React.FC = () => {
                     autoFocus
                     error={!!errors.correo}
                     helperText={errors.correo?.message}
-                    InputProps={{
-                      startAdornment: (
-                        <InputAdornment position="start">
-                          <EmailOutlined fontSize="small" color="action" />
-                        </InputAdornment>
-                      ),
+                    slotProps={{
+                      input: {
+                        startAdornment: (
+                          <InputAdornment position="start">
+                            <EmailOutlined fontSize="small" color="action" />
+                          </InputAdornment>
+                        ),
+                      },
                     }}
                   />
                 )}
@@ -189,23 +191,25 @@ const LoginPage: React.FC = () => {
                     autoComplete="current-password"
                     error={!!errors.password}
                     helperText={errors.password?.message}
-                    InputProps={{
-                      startAdornment: (
-                        <InputAdornment position="start">
-                          <LockOutlined fontSize="small" color="action" />
-                        </InputAdornment>
-                      ),
-                      endAdornment: (
-                        <InputAdornment position="end">
-                          <IconButton
-                            onClick={() => setShowPassword(!showPassword)}
-                            edge="end"
-                            size="small"
-                          >
-                            {showPassword ? <VisibilityOff /> : <Visibility />}
-                          </IconButton>
-                        </InputAdornment>
-                      ),
+                    slotProps={{
+                      input: {
+                        startAdornment: (
+                          <InputAdornment position="start">
+                            <LockOutlined fontSize="small" color="action" />
+                          </InputAdornment>
+                        ),
+                        endAdornment: (
+                          <InputAdornment position="end">
+                            <IconButton
+                              onClick={() => setShowPassword(!showPassword)}
+                              edge="end"
+                              size="small"
+                            >
+                              {showPassword ? <VisibilityOff /> : <Visibility />}
+                            </IconButton>
+                          </InputAdornment>
+                        ),
+                      },
                     }}
                   />
                 )}
@@ -225,7 +229,7 @@ const LoginPage: React.FC = () => {
                 {loginMutation.isPending ? 'Ingresando...' : 'Ingresar'}
               </Button>
 
-              <Box textAlign="center">
+              <Box sx={{ textAlign: 'center' }}>
                 <Typography variant="body2" color="text.secondary">
                   ¿No tienes cuenta?{' '}
                   <Link

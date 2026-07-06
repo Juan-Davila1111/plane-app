@@ -15,13 +15,15 @@ const EmptyState: React.FC<EmptyStateProps> = ({
 }) => {
   return (
     <Box
-      display="flex"
-      flexDirection="column"
-      alignItems="center"
-      justifyContent="center"
-      py={8}
-      px={2}
-      textAlign="center"
+      sx={{
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        py: 8,
+        px: 2,
+        textAlign: 'center',
+      }}
     >
       {icon || <InboxOutlined sx={{ fontSize: 64, color: 'text.disabled', mb: 2 }} />}
       <Typography variant="h6" color="text.secondary" gutterBottom>
