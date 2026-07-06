@@ -41,7 +41,7 @@ app.get('/api/health', (req, res) => {
 });
 
 // SPA catch-all: serve index.html for any non-API route
-app.get('*', (req, res, next) => {
+app.get('/{*path}', (req, res, next) => {
   if (req.path.startsWith('/api') || req.path.startsWith('/api-docs')) {
     return next();
   }
