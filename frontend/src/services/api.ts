@@ -2,7 +2,7 @@
 import { toast } from 'react-hot-toast';
 import { useAuthStore } from '../store/useAuthStore';
 
-const API_BASE_URL = 'http://localhost:5000/api';
+const API_BASE_URL = '/api';
 
 const apiClient = axios.create({
   baseURL: API_BASE_URL,
